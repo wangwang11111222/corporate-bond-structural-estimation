@@ -6,28 +6,28 @@ Research code for estimating a dealer search-and-bargaining structural model of 
 
 The project implements a structural estimation framework for corporate bond market microstructure:
 
-1. **Data preparation** — TRACE roundtrip spreads merged with eigenvector centrality measures and RPT identification
-2. **Maximum likelihood estimation** — Constrained optimization (`fmincon`) with 8 parameterization schemes, separate D2C (dealer-to-customer) and D2D (dealer-to-dealer) conditional likelihoods
-3. **Grid search** — Parallel (`parfor`) 5×5 parameter grid for robust starting values
-4. **Iterative solver** — First-order condition iteration + bisection root finding
-5. **Reinforcement learning environment** — Gym-based dealer search-effort environment with DQN agent and Bellman equation validation
+1. **Data preparation** �?TRACE roundtrip spreads merged with eigenvector centrality measures and RPT identification
+2. **Maximum likelihood estimation** �?Constrained optimization (`fmincon`) with 8 parameterization schemes, separate D2C (dealer-to-customer) and D2D (dealer-to-dealer) conditional likelihoods
+3. **Grid search** �?Parallel (`parfor`) 5×5 parameter grid for robust starting values
+4. **Iterative solver** �?First-order condition iteration + bisection root finding
+5. **Reinforcement learning environment** �?Gym-based dealer search-effort environment with DQN agent and Bellman equation validation
 
 ## Project Structure
 
 ```
 corporate-bond-structural-estimation/
 ├── matlab/
-│   ├── MLEUNIFORM_RPT.m           # Main MLE estimation with RPT
-│   ├── GRIDSEARCH_RPT.m           # Parallel grid search for starting values
-│   ├── spreads_all_eigenvector_rev.m  # Data merge: spreads + centrality + RPT
-│   ├── custnloglfuniq_rpt.m       # Custom negative log-likelihood function
-│   ├── numscores_rpt.m            # Numerical score (gradient) computation
-│   └── root2dmleuniiter3q_rpt.m   # FOC iterative root finder
+�?  ├── MLEUNIFORM_RPT.m           # Main MLE estimation with RPT
+�?  ├── GRIDSEARCH_RPT.m           # Parallel grid search for starting values
+�?  ├── spreads_all_eigenvector_rev.m  # Data merge: spreads + centrality + RPT
+�?  ├── custnloglfuniq_rpt.m       # Custom negative log-likelihood function
+�?  ├── numscores_rpt.m            # Numerical score (gradient) computation
+�?  └── root2dmleuniiter3q_rpt.m   # FOC iterative root finder
 ├── python_sas/
-│   ├── RLestimation.py            # Gym dealer environment + DQN + Bellman validation
-│   ├── code1.sas                  # RPT identification logic
-│   ├── code2.sas                  # Summary statistics
-│   └── code3.sas                  # Regression analysis
+�?  ├── RLestimation.py            # Gym dealer environment + DQN + Bellman validation
+�?  ├── code1.sas                  # RPT identification logic
+�?  ├── code2.sas                  # Summary statistics
+�?  └── code3.sas                  # Regression analysis
 ├── .gitignore
 └── README.md
 ```
@@ -46,25 +46,20 @@ The model estimates dealer search effort and bargaining power in the corporate b
 
 ```
 Data (TRACE + centrality + RPT)
-         │
-         ▼
-   Grid Search (parfor 5×5)
-         │  → Starting values
-         ▼
-   MLE (fmincon, 8 schemes)
-         │  → Parameter estimates
-         ▼
-   Numerical Scores
-         │  → Standard errors
-         ▼
-   FOC Iteration + Root Finding
-            → Robustness check
+         �?         �?   Grid Search (parfor 5×5)
+         �? �?Starting values
+         �?   MLE (fmincon, 8 schemes)
+         �? �?Parameter estimates
+         �?   Numerical Scores
+         �? �?Standard errors
+         �?   FOC Iteration + Root Finding
+            �?Robustness check
 ```
 
 ### Reinforcement Learning Extension
 
 `RLestimation.py` implements a Gym environment simulating dealer search-effort decisions:
-- **State**: `[d, q, θ, α]` — trade characteristics and model parameters
+- **State**: `[d, q, θ, α]` �?trade characteristics and model parameters
 - **Action**: Discretized search effort (10 bins, 0 to 1)
 - **Reward**: Bellman equation-consistent dealer surplus
 - **Agent**: DQN from `stable_baselines3`
@@ -78,7 +73,7 @@ Data (TRACE + centrality + RPT)
 ## Installation (Python component)
 
 ```bash
-git clone https://github.com/wangwang11111222/corporate-bond-structural-estimation.git
+git clone https://github.com/wangwang11112222/corporate-bond-structural-estimation.git
 cd corporate-bond-structural-estimation
 pip install -r requirements.txt
 ```
