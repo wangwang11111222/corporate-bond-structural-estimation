@@ -1,38 +1,107 @@
-# Local environments
+# ---------------------------------------------------------------------------
+# MATLAB
+# Note: .m source files ARE tracked in this repository and must not be ignored.
+# ---------------------------------------------------------------------------
+
+# MATLAB data / session artifacts
+*.mat
+*.mex*
+*.asv
+*.m~
+*.autosave
+*.slxc
+slprj/
+sccprj/
+codegen/
+octave-workspace
+
+# MATLAB Compiler / deployment output
+*.mlappinstall
+*.mltbx
+*.prj.autosave
+
+# ---------------------------------------------------------------------------
+# SAS
+# Note: .sas source files ARE tracked in this repository and must not be ignored.
+# ---------------------------------------------------------------------------
+*.sas7bdat
+*.sas7bcat
+*.sas7bndx
+*.sasbdat
+*.sd2
+*.ssd01
+*.lst
+*.log
+*.sas7blck
+
+# ---------------------------------------------------------------------------
+# Python
+# ---------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+develop-eggs/
+downloads/
+eggs/
+.eggs/
+lib64/
+parts/
+sdist/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
 .env
 .venv/
 venv/
+ENV/
 env/
-__pycache__/
-*.py[cod]
 
-# IDE and OS files
-.idea/
-.vscode/
-.DS_Store
-Thumbs.db
+# Testing / typing caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
 
-# Large or private data artifacts
+# Notebooks
+.ipynb_checkpoints/
+
+# ---------------------------------------------------------------------------
+# Data and model artifacts (not redistributable)
+# ---------------------------------------------------------------------------
 data/
 raw/
 raw_*/
 *.csv.bak
-*.sas7bdat
 *.h5
 *.hdf5
 *.parquet
 *.pkl
 *.pt
 *.pth
-*.mat
 *.zip
 *.rar
 *.7z
-*.ova
-*.mp4
-*.mov
 
-# Credentials and local notebooks
+# ---------------------------------------------------------------------------
+# Editors and OS
+# ---------------------------------------------------------------------------
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# ---------------------------------------------------------------------------
+# Credentials
+# ---------------------------------------------------------------------------
 *.key
 *.pem
 *token*
